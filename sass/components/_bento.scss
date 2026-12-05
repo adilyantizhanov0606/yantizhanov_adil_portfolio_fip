@@ -1,0 +1,20 @@
+@use '../abstracts/variables' as a;
+
+.bento-box {
+    background-color: a.$bento-grey;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 30px 0px;
+}
+
+.bento-img {
+    padding: 0px;
+}
+
+.bento-green {
+    background-color: a.$main-color;
+}
+
+.bento-green .main-p, .bento-green .card-heading {
+    color: a.$bento-grey;
+}

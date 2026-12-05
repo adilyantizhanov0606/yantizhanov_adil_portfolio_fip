@@ -1,0 +1,17 @@
+@use '../abstracts/' as a;
+
+body {
+    font-family: a.$body-ff;
+}
+
+h1, a, p, h2, h3, h4, li {
+    color: a.$main-white;
+    list-style-type: none;
+    text-decoration: none;
+}
+
+.card-heading {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 50px;
+}

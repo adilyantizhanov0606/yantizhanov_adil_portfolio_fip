@@ -22,17 +22,17 @@
 
         </header>
         <main>
-            <div class="grid-con" id="home-hero">
+            <section class="grid-con" id="home-hero">
                 <div class="hero-div col-span-full">
-                    <h2 class="hero-h2">Hi!<br><span>My name is Adil</span></h2>
+                    <h2 class="section-heading">Hi!<br><span class="green-text">My name is Adil</span></h2>
                     <p class="main-p">UI & UX<br>
                         Motion & 3D<br>
                         Graphic Design
                     </p>
-                    <div class="main-button"><a href="#">Learn more about me</a></div>
+                    <a class="main-button" href="#">Learn more about me</a>
                 </div>
-            </div>
-            <div class="grid-con" id="about-me">
+            </section>
+            <section class="grid-con" id="about-me">
                 <div class="col-span-full">
                     <div class="bento-box bento-grey">
                         <h3 class="card-heading">
@@ -66,8 +66,8 @@
                         </p>
                     </div>
                 </div>
-            </div>
-            <div class="grid-con" id="video">
+            </section>
+            <section class="grid-con" id="video">
                 <div class="col-span-full">
                     <video controls class="player">
                         <source src="video/main-comp_2.webm" type="video/webm"> 
@@ -77,13 +77,90 @@
                 </div>
                 <p class="main-p col-span-full">A collection of my creative work, featuring graphic design,
                     motion graphics, 3D visuals, and digital projects. A quick look at my skills, style, and approach to design.</p>
-            </div>
+            </section>
+            <section id="case-studies">
+                <div class="grid-con">
+                    <h2 class="section-heading col-span-full">
+                        SPECIAL WORKS
+                    </h2>
+                </div>
+                <div class="grid-con">
+                    <img src="images/zima-preview.jpg" alt="zima rebranding preview" class="case-img col-span-full">
+                    <div class="bento-box cs-bento col-span-full">
+                        <h3 class="card-heading">
+                            ZIMA REBRANDING
+                        </h3>
+                        <p class="main-p">
+                            A rebranding concept for ZIMA alcoholic beverage brand. Combining bold typography, a black and gold colour palette, and 3D visuals to create a modern and premium brand identity.
+                        </p>
+                        <div class="card-button">
+                            <a href="#">CHECK IT OUT</a>
+                            <object data="images/arrow.svg" type="image/svg+xml"></object>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="grid-con" id="abilities">
+                <h2 class="section-heading col-span-full">
+                    WHAT I AM CAPABLE OF
+                </h2>
+                <div class="bento-box col-span-full">
+                    <object data="images/motion-icon.svg" type="image/svg+xml"></object>
+                    <h3 class="card-heading">
+                        MOTION DESIGN
+                    </h3>
+                    <ul class="skills-list">
+                        <li>Adobe Premier Pro</li>
+                        <li>Adobe After Effects</li>
+                        <li>Maxon Cinema4D</li>
+                        <li>CapCut</li>
+                    </ul>
+                </div>
+                <div class="bento-box col-span-full">
+                    <object data="images/ui-icon.svg" type="image/svg+xml"></object>
+                    <h3 class="card-heading">
+                        UI/UX Design
+                    </h3>
+                    <ul class="skills-list">
+                        <li>Figma</li>
+                        <li>FigJam</li>
+                    </ul>
+                </div>
+                <div class="bento-box col-span-full">
+                    <object data="images/code-icon.svg" type="image/svg+xml"></object>
+                    <h3 class="card-heading">
+                        FRONT-END
+                    </h3>
+                    <ul class="skills-list">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="bento-box col-span-full">
+                    <object data="images/pentool-icon.svg" type="image/svg+xml"></object>
+                    <h3 class="card-heading">
+                        GRAPHIC DESIGN
+                    </h3>
+                    <ul class="skills-list">
+                        <li>Adobe Photoshop</li>
+                        <li>Adobe Illustrator</li>
+                        <li>Adobe InDesign</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="grid-con" id="contact">
+                <h2 class="contact-heading col-span-full">
+                    Ready to discuss your <span class="green-text">awesome</span> project?
+                </h2>
+                <form method="post" action="email.php" class="col-span-full contact-form">
+                    <input type="text" name="name" id="fname" class="field" placeholder="Your Name">
+                    <input type="text" name="email" id="email" class="field" placeholder="Your Email">
+                    <input type="text" name="details" id="details" class="field" placeholder="What would you like to discuss?">
+                    <input type="submit" name="submit" id="submit" class="submit-button" value="Send!">
+                </form>
+            </section>
         </main>
-        
-            
-            
-    
-
         <script src="js/main.js"></script>
     </body>
     </html>

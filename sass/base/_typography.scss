@@ -43,6 +43,13 @@ h1, a, p, h2, h3, h4, li, ul {
     color: a.$main-white;
 }
 
+@media screen and (min-width: 768px) {
+    .contact-heading {
+        font-size: 90px;
+    }
+}
+
+
 @media screen and (min-width: 1200px) {
     .main-p {
         font-size: 20px;
@@ -57,5 +64,5 @@ h1, a, p, h2, h3, h4, li, ul {
     font-size: 128px;
     line-height: .9;
     }
-    
+
 }

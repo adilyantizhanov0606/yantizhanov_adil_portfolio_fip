@@ -75,9 +75,9 @@
                             <div class="bento-box bento-icon" id="notes">
                                 <object data="images/notes-icon.svg" type="image/svg+xml"></object>
                             </div>
-                            <div class="bento-box bento-icon" id="play">
-                                <object data="images/play-icon.svg" type="image/svg+xml"></object>
-                            </div>
+                            <button type="button" class="bento-box bento-icon" id="play" aria-label="Play or pause music">
+                                <img src="images/play-icon.svg" alt="">
+                            </button>
                         </div>
                     </div>
                     <div class="bento-box bento-green">
@@ -176,6 +176,7 @@
                 <h2 class="contact-heading col-span-full">
                     Ready to discuss your <span class="green-text">awesome</span> project?
                 </h2>
+                
                 <form method="post" action="email.php" class="col-span-full m-col-start-1 m-col-end-7 contact-form">
                     <input type="text" name="name" id="fname" class="field" placeholder="Your Name">
                     <input type="email" name="email" id="email" class="field" placeholder="Your Email">

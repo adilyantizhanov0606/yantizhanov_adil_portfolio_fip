@@ -1,0 +1,9 @@
+@use '../abstracts/' as a;
+
+:root {
+    --plyr-color-main: #{a.$main-color};
+    --plyr-control-icon-size: 15px;
+    --plyr-control-radius: 20px;
+    --plyr-font-family: #{a.$body-ff};
+    --plyr-control-spacing: 15px;
+  }

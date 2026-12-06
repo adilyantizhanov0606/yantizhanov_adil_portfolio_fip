@@ -6,8 +6,15 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
         <link href="css/grid.css" rel="stylesheet" type="text/css">
         <link href="css/main.css" rel="stylesheet" type="text/css">
+        <script defer src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@latest/bundled/lenis.min.js"></script>
+        <script defer src="js/lenis.js"></script>
+        <script defer src="js/main.js"></script>
         <title>ADL Designs: Portfolio</title>
     </head>
 
@@ -23,7 +30,7 @@
         </header>
         <main>
             <section class="grid-con" id="home-hero">
-                <div class="hero-div col-span-full">
+                <div class="hero-div col-span-full m-col-span-5">
                     <h2 class="section-heading">Hi!<br><span class="green-text">My name is Adil</span></h2>
                     <p class="main-p">UI & UX<br>
                         Motion & 3D<br>
@@ -31,9 +38,12 @@
                     </p>
                     <a class="main-button" href="#">Learn more about me</a>
                 </div>
+                <div class="my-pic m-col-span-7">
+                    <img src="#" alt="">
+                </div>
             </section>
             <section class="grid-con" id="about-me">
-                <div class="col-span-full">
+                <div class="col-span-full m-col-span-4">
                     <div class="bento-box bento-grey">
                         <h3 class="card-heading">
                             ABOUT ME
@@ -43,7 +53,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="col-span-full">
+                <div class="col-span-full m-col-span-4">
                     <div class="bento-box bento-green">
                         <h3 class="card-heading">
                             WHAT I DO
@@ -56,7 +66,20 @@
                         <img src="images/guitar.jpg" alt="guy with a guitar">
                     </div>
                 </div>
-                <div class="col-span-full">
+                <div class="col-span-4">
+                    <div class="bento-box">
+                        <h3 class="card-heading green-text">
+                            CHECK MY MUSIC OUT:
+                        </h3>
+                        <div class="bento-icons">
+                            <div class="bento-box bento-icon" id="notes">
+                                <object data="images/notes-icon.svg" type="image/svg+xml"></object>
+                            </div>
+                            <div class="bento-box bento-icon" id="play">
+                                <object data="images/play-icon.svg" type="image/svg+xml"></object>
+                            </div>
+                        </div>
+                    </div>
                     <div class="bento-box bento-green">
                         <h3 class="card-heading">
                             HOW I DO
@@ -75,7 +98,7 @@
                         Your browser does not support video tag
                     </video>
                 </div>
-                <p class="main-p col-span-full">A collection of my creative work, featuring graphic design,
+                <p class="hidden">A collection of my creative work, featuring graphic design,
                     motion graphics, 3D visuals, and digital projects. A quick look at my skills, style, and approach to design.</p>
             </section>
             <section id="case-studies">
@@ -85,8 +108,8 @@
                     </h2>
                 </div>
                 <div class="grid-con">
-                    <img src="images/zima-preview.jpg" alt="zima rebranding preview" class="case-img col-span-full">
-                    <div class="bento-box cs-bento col-span-full">
+                    <img src="images/zima-preview.jpg" alt="zima rebranding preview" class="case-img col-span-full m-col-span-9">
+                    <div class="bento-box cs-bento col-span-full m-col-start-10 m-col-span-3">
                         <h3 class="card-heading">
                             ZIMA REBRANDING
                         </h3>
@@ -104,7 +127,7 @@
                 <h2 class="section-heading col-span-full">
                     WHAT I AM CAPABLE OF
                 </h2>
-                <div class="bento-box col-span-full">
+                <div class="bento-box skill-bento col-span-full m-col-span-3">
                     <object data="images/motion-icon.svg" type="image/svg+xml"></object>
                     <h3 class="card-heading">
                         MOTION DESIGN
@@ -116,7 +139,7 @@
                         <li>CapCut</li>
                     </ul>
                 </div>
-                <div class="bento-box col-span-full">
+                <div class="bento-box skill-bento col-span-full m-col-span-3">
                     <object data="images/ui-icon.svg" type="image/svg+xml"></object>
                     <h3 class="card-heading">
                         UI/UX Design
@@ -126,7 +149,7 @@
                         <li>FigJam</li>
                     </ul>
                 </div>
-                <div class="bento-box col-span-full">
+                <div class="bento-box skill-bento col-span-full m-col-span-3">
                     <object data="images/code-icon.svg" type="image/svg+xml"></object>
                     <h3 class="card-heading">
                         FRONT-END
@@ -137,7 +160,7 @@
                         <li>JavaScript</li>
                     </ul>
                 </div>
-                <div class="bento-box col-span-full">
+                <div class="bento-box skill-bento col-span-full m-col-span-3">
                     <object data="images/pentool-icon.svg" type="image/svg+xml"></object>
                     <h3 class="card-heading">
                         GRAPHIC DESIGN
@@ -153,15 +176,17 @@
                 <h2 class="contact-heading col-span-full">
                     Ready to discuss your <span class="green-text">awesome</span> project?
                 </h2>
-                <form method="post" action="email.php" class="col-span-full contact-form">
+                <form method="post" action="email.php" class="col-span-full m-col-start-1 m-col-end-7 contact-form">
                     <input type="text" name="name" id="fname" class="field" placeholder="Your Name">
-                    <input type="text" name="email" id="email" class="field" placeholder="Your Email">
-                    <input type="text" name="details" id="details" class="field" placeholder="What would you like to discuss?">
+                    <input type="email" name="email" id="email" class="field" placeholder="Your Email">
+                    <textarea name="details" id="details" class="field" placeholder="What would you like to discuss?"></textarea>
                     <input type="submit" name="submit" id="submit" class="submit-button" value="Send!">
                 </form>
+                <div class="m-col-start-8 m-col-end-13">
+                    <object data="images/logo_adldesign_lime.svg" type="image/svg+xml" class="m-hidden" id="contact-logo"></object>
+                </div>
             </section>
         </main>
-        <script src="js/main.js"></script>
     </body>
     </html>
 

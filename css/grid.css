@@ -20,9 +20,17 @@ body, p, h1, h2, h3, h4, h5 {
    padding: 0px;
 }
 
+input, textarea, button, select {
+   font: inherit;
+}
+
 /* ---Utility Classes--- */
 
 .hidden {
+   display: none;
+}
+
+.m-hidden {
    display: none;
 }
 
@@ -94,6 +102,11 @@ body, p, h1, h2, h3, h4, h5 {
 /* ---Tablet Library Grid Styles--- */
 
 @media screen and (min-width: 768px) { 
+
+   .m-hidden {
+      display: block;
+   }
+   
   .grid-con { 
       grid-template-columns: repeat(12, minmax(0, 1fr));
       grid-column-gap: 20px;
@@ -150,6 +163,7 @@ body, p, h1, h2, h3, h4, h5 {
 /* ---Desktop Library Grid Styles--- */
 
 @media screen and (min-width: 1200px) { 
+
    .grid-con { 
       grid-column-gap: 30px;
       padding-left: 15px;

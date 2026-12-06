@@ -4,11 +4,15 @@
     background-color: a.$bento-grey;
     border-radius: 20px;
     padding: 20px;
-    margin: 30px 0px;
+    margin: 10px 0px;
 }
 
 .bento-img {
     padding: 0px;
+}
+
+.bento-img img {
+    border-radius: 20px;
 }
 
 .bento-green {
@@ -18,3 +22,39 @@
 .bento-green .main-p, .bento-green .card-heading {
     color: a.$bento-grey;
 }
+
+.cs-bento {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-around;
+    margin: 0;
+}
+
+.bento-icons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.bento-icon {
+    background-color: a.$main-white;
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.skill-bento {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+.skills-list {
+    margin-top: auto;
+}
+

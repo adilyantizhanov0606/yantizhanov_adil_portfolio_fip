@@ -1,0 +1,47 @@
+nav ul li {
+    margin: 10px 0 10px 0 ;
+    padding-top: 5px;
+    padding-right: 30px;
+    padding-bottom: 20px;
+    border-bottom: solid 1px #151515;
+}
+
+#nav-list a {
+    color: #151515;
+}
+
+#burger-con {
+    margin-bottom: 10px;
+    display: none;
+}
+
+#burger-con #nav-list {
+    z-index: 1;
+    position: absolute;
+    background-color:#B2F83B ;
+    padding-bottom: 50px;
+    padding-top: 10px;
+    padding-left: 20px;
+    padding-right: 100px;
+    border-radius: 10px;
+}
+
+#burger-con.slide-toggle {
+    display: block;
+}
+
+#main-navigation button {
+    background: url(../images/burger-con.svg) center no-repeat;
+    margin-left: auto;
+    width: 60px;
+    height: 40px;
+    border: 0;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all .3s ease-in-out;
+    display: flex;
+}
+
+#main-navigation button.expanded {
+    transform: rotate(90deg);
+}

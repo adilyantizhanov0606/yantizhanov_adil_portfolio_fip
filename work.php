@@ -1,11 +1,50 @@
     <!DOCTYPE html>
     <html lang="en">
         <?php
-            require_once('includes/connect.php');
 
-            $stmt = $connect->prepare("SELECT * FROM projects");
 
-            $stmt->execute();
+            require_once __DIR__ . '/includes/scripts/database.php';
+
+            // step 1: connect to database
+            // mysqli_connect() - just in a different file
+            $connection = getConnection();
+
+            $id = $_GET['id'] ?? null;
+
+            if ($id === null) {
+                // set the response code
+                http_response_code(404);
+                // exit out with an error and print it to the browser
+                echo '<a href="index.php">Go home</a>';
+                exit('Error! Project not found');
+            }
+
+            // step 2: run a query against our database
+            $queryResult = mysqli_query($connection, 'SELECT * FROM projects WHERE id = ' . $id . ';');
+
+            // get the project from the query
+            // contrary to the other page, it's fine if we just load "everything", as "everything" should only
+            // be one row.
+
+            // 3. grab the single result
+            $project = mysqli_fetch_assoc($queryResult);
+
+            if (!$project) {
+                http_response_code(404);
+                echo '<a href="index.php">Go home</a><br>';
+                exit('Error! Project not found');
+            }
+
+            // we could use $id, but if it was a different field on $project that we needed, we would grab instead
+            // like this instead
+            $projectId = $project['id'];
+
+            $mediaResult = mysqli_query($connection, "SELECT * FROM media WHERE projects_id = " . $projectId . " AND media_type = 'image' ORDER BY sort_order;");
+
+            $videoResult = mysqli_query($connection, "SELECT * FROM media WHERE projects_id = " . $projectId . " AND media_type = 'video' ORDER BY sort_order;");
+
+            $video = mysqli_fetch_assoc($videoResult);
+
         ?>
     <head>
         <meta charset="UTF-8">
@@ -22,7 +61,7 @@
         <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@latest/bundled/lenis.min.js"></script>
         <script defer src="js/lenis.js"></script>
         <script defer src="js/main.js"></script>
-        <title>ADL Designs: Project</title>
+        <title>ADL Designs: <?php echo htmlspecialchars($project['title']); ?></title>
     </head>
 
     <body>
@@ -38,93 +77,147 @@
         <main>
             
             <section class="grid-con" id="present">
+
                 <div class="bento-box col-span-full m-col-span-3">
                     <h2 class="card-heading">
-                        ZIMA REBRANDING
+                        <?php echo $project['title']; ?>
                     </h2>
                     <p class="main-p">
-                        A rebranding concept for ZIMA alcoholic beverage brand. Combining bold typography, a black and gold colour palette, and 3D visuals to create a modern and premium brand identity.
+                        <?php echo $project['description']; ?>
                     </p>
                 </div>
+
                 <div class="bento-box bento-img col-span-full m-col-span-9">
-                    <img src="images/zima/zima-preview.jpg" alt="zima preview">
+                    <img src="images/<?php echo $project['thumb']; ?>" alt="Project preview">
                 </div>
+
                 <div class="bento-box bento-green m-hidden m-col-span-3">
                     <h3 class="card-heading">
                         LET ME SHOW YOU MORE
                     </h3>
                     <object data="images/arrow-down-black.svg" type="image/svg+xml"></object>
                 </div>
+
                 <div class="bento-box col-span-full m-col-span-6">
                     <h2 class="card-heading">
                         ABOUT THIS PROJECT
                     </h2>
                     <p class="main-p">
-                        A conceptual rebrand of ZIMA with a focus on giving the beverage a more modern, premium look. Bold typography and a black and gold colour palette form the foundation of the new identity. The project also explores 3D product visualization, bringing the redesigned packaging to life through lighting, materials and composition.
+                        <?php echo $project['description_1']; ?>
                     </p>
                 </div>
+
                 <div class="bento-box col-span-full m-col-span-3">
                     <h2 class="card-heading">
                         DISCIPLINES
                     </h2>
                     <ul class="skills-list">
-                        <li>Adobe Premier Pro</li>
-                        <li>Adobe After Effects</li>
-                        <li>Maxon Cinema4D</li>
-                        <li>CapCut</li>
+                        <?php $tools = explode(',', $project['description_2'] ?? ''); ?>
+
+                        <?php foreach ($tools as $tool) { ?>
+                            <li><?php echo trim($tool); ?></li>
+                        <?php } ?>
                     </ul>
                 </div>
+
                 <div class="bento-box col-span-full m-col-span-7">
                     <h2 class="card-heading">
                         CHALLENGES
                     </h2>
                     <p class="main-p">
-                        The main challenge was to create a distinctive premium identity while keeping the design minimal. I wanted the brand to communicate a sense of coldness and refinement without relying on conventional winter imagery. Another challenge was maintaining visual consistency across three product variations, packaging, promotional materials and the website.
+                        <?php echo $project['description_3']; ?>
                     </p>
                 </div>
-                <div class="bento-box bento-img col-span-full m-col-span-5">
-                    <img src="images/zima/zima-1.jpg" alt="zima preview">
-                </div>
-                <div class="bento-box bento-img col-span-full m-col-span-5">
-                    <img src="images/zima/zima-pr-1.jpg" alt="zima preview">
-                </div>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-5">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-5">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
                 <div class="bento-box col-span-full m-col-span-7">
                     <h2 class="card-heading">
                         Process & Solutions
                     </h2>
                     <p class="main-p">
-                        Once the branding was established, I moved on to Cinema 4D, where I worked on the bottle models, materials and lighting. I also experimented with different camera angles and compositions for the promotional renders. The website followed the same visual style as the packaging.
+                        <?php echo $project['description_4']; ?>
                     </p>
                 </div>
-                <div class="bento-box bento-img col-span-full m-col-span-6">
-                    <img src="images/zima/zima-pr-2.jpg" alt="zima preview">
-                </div>
-                <div class="bento-box bento-img col-span-full m-col-span-6">
-                    <img src="images/zima/zima-pr-3.jpg" alt="zima preview">
-                </div>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-6">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-6">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
                 <div class="bento-box col-span-full m-col-span-7">
                     <h2 class="card-heading">
                         FINAL OUTCOME
                     </h2>
                     <p class="main-p">
-                        The final project includes a redesigned brand identity, three beverage variations, promotional renders and a website. I'm particularly happy with how the packaging and 3D renders turned out.                 
+                        <?php echo $project['description_5']; ?>
                     </p>
                 </div>
-                <div class="bento-box bento-img col-span-full m-col-span-5">
-                    <img src="images/zima/zima-b-1.jpg" alt="zima preview">
-                </div>
-                <div class="bento-box bento-img col-span-full m-col-span-7">
-                    <img src="images/zima/zima-b-2.jpg" alt="zima preview">
-                </div>
-                <div class="bento-box bento-img col-span-full m-col-span-5">
-                    <img src="images/zima/zima-b-3.jpg" alt="zima preview">
-                </div>
-                <div class="bento-box bento-img col-span-full m-col-span-7">
-                    <img src="images/zima/zima-wf-1.jpg" alt="zima preview">
-                </div>
-                <div class="bento-box bento-img col-span-full m-col-span-5">
-                    <img src="images/zima/zima-wf-2.jpg" alt="zima preview">
-                </div>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-5">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-7">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-5">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-7">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
+                <?php $image = mysqli_fetch_assoc($mediaResult); ?>
+                <?php if ($image) { ?>
+                    <div class="bento-box bento-img col-span-full m-col-span-5">
+                        <img src="images/<?php echo $image['media_url']; ?>" alt="Project image">
+                    </div>
+                <?php } ?>
+
+                <?php if ($video) { ?>
+                    <div class="bento-box bento-img col-span-full">
+                        <video controls class="player">
+                            <source src="images/<?php echo $video['media_url']; ?>" type="video/mp4">
+                        </video>
+                    </div>
+                <?php } ?>
+
             </section>
 
             <section class="grid-con" id="contact">

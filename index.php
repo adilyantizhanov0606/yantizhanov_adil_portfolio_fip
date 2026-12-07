@@ -1,11 +1,13 @@
     <!DOCTYPE html>
     <html lang="en">
     <?php
-        require_once('includes/connect.php');
 
-        $stmt = $connect->prepare("SELECT * FROM projects");
+        require_once __DIR__ . '/includes/scripts/database.php';
 
-        $stmt->execute();
+        $connection = getConnection();
+
+        $queryResult = mysqli_query($connection, 'SELECT * FROM projects;');
+
     ?>
 
     <head>
@@ -115,31 +117,32 @@
                         SPECIAL WORKS
                     </h2>
                 </div>
-                <?php
-                    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                        echo '<div class="grid-con">
-                            <img src="images/'.$row['thumb'].'" 
-                                alt="'.$row['title'].' preview" 
-                                class="case-img col-span-full m-col-span-9">
+                <?php while ($project = mysqli_fetch_array($queryResult)): ?>
 
-                            <div class="bento-box cs-bento col-span-full m-col-start-10 m-col-span-3">
-                                <h3 class="card-heading">
-                                    '.$row['title'].'
-                                </h3>
+                    <div class="grid-con">
+                        <img src="images/<?php echo htmlspecialchars($project['thumb']); ?>"
+                            alt="Project preview"
+                            class="case-img col-span-full m-col-span-9">
 
-                                <p class="main-p">
-                                    '.$row['description'].'
-                                </p>
+                        <div class="bento-box cs-bento col-span-full m-col-start-10 m-col-span-3">
+                            <h3 class="card-heading">
+                                <?php echo htmlspecialchars($project['title']); ?>
+                            </h3>
 
-                                <div class="card-button">
-                                    <a href="work.php?id='.$row['id'].'">CHECK IT OUT</a>
-                                    <object data="images/arrow.svg" type="image/svg+xml"></object>
-                                </div>
+                            <p class="main-p">
+                                <?php echo htmlspecialchars($project['description']); ?>
+                            </p>
+
+                            <div class="card-button">
+                                <a href="work.php?id=<?php echo $project['id']; ?>">
+                                    CHECK IT OUT
+                                </a>
+                                <object data="images/arrow.svg" type="image/svg+xml"></object>
                             </div>
-                        </div>';
-                    }
-                    $stmt = null;
-                ?>
+                        </div>
+                    </div>
+
+                <?php endwhile; ?>
             </section>
             <section class="grid-con" id="abilities">
                 <h2 class="section-heading col-span-full">

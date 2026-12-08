@@ -2,7 +2,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const bentoBoxes = document.querySelectorAll('.bento-box');
 const playButton = document.querySelector('#play');
-const music = new Audio('audio/music.mp3');
+const music = new Audio('audio/audio.mp3');
 music.volume = 0.5;
 const menuButton = document.querySelector("#menu-button");
 const burgerCon = document.querySelector("#burger-con");

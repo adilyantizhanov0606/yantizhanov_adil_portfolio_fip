@@ -66,13 +66,25 @@
 
     <body>
         <header class="site-header">
-            <h1 class="hidden">This is my project</h1>
+            <h1 class="hidden">My project</h1>
             <div class="grid-con">
                 <div class="col-span-1">
                     <object data="images/logo_adldesign_lime.svg" type="image/svg+xml" id="header-logo"></object>
                 </div>
+                <nav id="main-navigation" class="col-start-3 col-end-5 m-col-start-5 m-col-end-12 l-col-start-8 l-col-end-12">
+                    <h2 class="visually-hidden">Main Navigation</h2>
+                    <button id="menu-button"></button>
+                    <div id="burger-con">
+                        <ul id="nav-list">
+                            <li><a href="index.php#home-hero">Home</a></li>
+                            <li><a href="index.php#about-me">About</a></li>
+                            <li><a href="index.php#case-studies">Projects</a></li>
+                            <li><a href="index.php#abilities">Skills</a></li>
+                            <li><a href="index.php#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </nav>
             </div>
-
         </header>
         <main>
             
@@ -236,6 +248,16 @@
                 </div>
             </section>
         </main>
+        <footer class="site-footer">
+            <h3 class="hidden">Website Footer</h3>
+            <div class="grid-con">
+                <div class="col-span-full" id="copyright">
+                    <object data="images/logo_adldesign_lime.svg" type="image/svg+xml" id="footer-logo"></object>
+                    <p>2026 Copyright © Adil Yantizhanov</p>
+                    <a class="main-button" href="work.php?id=<?php echo ($project['id']); ?>">Back to the top</a>
+                </div>
+            </div>
+        </footer>
     </body>
     </html>
 

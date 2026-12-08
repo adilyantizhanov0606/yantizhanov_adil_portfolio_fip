@@ -2,10 +2,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const bentoBoxes = document.querySelectorAll('.bento-box');
 const playButton = document.querySelector('#play');
-const music = new Audio('audio/audio.mp3');
-music.volume = 0.5;
 const menuButton = document.querySelector("#menu-button");
 const burgerCon = document.querySelector("#burger-con");
+const music = new Audio('audio/audio.mp3');
+music.volume = 0.5;
 
 document.addEventListener("DOMContentLoaded", function () {
   const player = new Plyr('.player');
@@ -13,6 +13,15 @@ document.addEventListener("DOMContentLoaded", function () {
     player.volume = 0.2; 
   }, 100); 
 });
+
+function hideControls() {
+    videoControls.classList.add("hide");
+};
+
+function menuDrop() {
+    burgerCon.classList.toggle("slide-toggle");
+    menuButton.classList.toggle("expanded");
+};
 
 function toggleMusic() {
     if (music.paused) {
@@ -43,17 +52,7 @@ bentoBoxes.forEach(box => {
       scrub: false,
     }
   });
-});
+})
 
-function hideControls() {
-    videoControls.classList.add("hide");
-};
-
-function menuDrop() {
-    burgerCon.classList.toggle("slide-toggle");
-    menuButton.classList.toggle("expanded");
-};
-
-
-playButton.addEventListener("click", toggleMusic);
 menuButton.addEventListener("click", menuDrop);
+playButton.addEventListener("click", toggleMusic);

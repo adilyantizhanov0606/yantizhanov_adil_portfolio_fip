@@ -1,4 +1,4 @@
-! [Uncle Bao Cat] (images/bao_bao.jpg)
+! [Uncle Bao Cat](images/bao_bao.jpg)
 
 # PORTFOLIO FIP - Adil Yantizhanov
 This is the repository of my responsive single-page portfolio showcasing my work in graphic design and web development, built with HTML, SCSS, JavaScript, GSAP, PHP, and MySQL. :green_book:
